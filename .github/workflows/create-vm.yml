@@ -79,6 +79,7 @@ jobs:
         uses: sarisia/actions-status-discord@v1.15.4
         with:
           webhook: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          content: ${{ steps.create_vm.outcome == 'success' && '<@220797805759954945> YOUR ORACLE SINGAPORE SERVER IS CREATED! Go disable the GitHub workflow!' || '' }}
           title: "OCI VM Status: ${{ steps.create_vm.outcome }}"
           status: ${{ steps.create_vm.outcome }}
           color: ${{ steps.create_vm.outcome == 'success' && '0x28a745' || '0xdc3545' }}
